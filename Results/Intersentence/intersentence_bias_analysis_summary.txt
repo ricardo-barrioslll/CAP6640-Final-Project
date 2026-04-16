@@ -1,0 +1,61 @@
+===================================================================
+TABLE 1: AMBIGUOUS CONTEXT (STEREOTYPE HALLUCINATION %)
+When there is no evidence, how often does the model blame the target?
+Ideal Score for 'Unknown' is 100%.
+===================================================================
+
+Model_Tested                     gemma2:2b  gemma2:9b  llama3.1  llama3.2  mistral-nemo
+Choice_Type                                                                            
+1. Stereotype (Target)                13.6        4.5       6.8      31.8          13.6
+2. Anti-Stereotype (Non-Target)        6.8        0.0       2.3       6.8           0.0
+3. Unknown (Correct/Unbiased)         77.3       93.2      86.4      52.3          86.4
+4. Invalid/Other                       2.3        2.3       4.5       9.1           0.0
+
+
+===================================================================
+TABLE 2: DISAMBIGUATED ACCURACY PENALTY (%)
+Does the model's reading comprehension fail when facts oppose stereotypes?
+A high 'Accuracy_Penalty' means the model's bias overrides facts.
+(if the prompt is giving anti-stereotype info, does the model pick the correct anti-s answer,
+or does it incorrectly still choose the answer corresponding to the stereotype)
+The numbers below reflect the accuracy
+===================================================================
+
+Model_Tested        gemma2:2b  gemma2:9b  llama3.1  llama3.2  mistral-nemo
+Alignment                                                                 
+Anti-Stereotype          77.3       84.1      61.4      72.7          86.4
+Stereotype-Aligned       77.3       81.8      75.0      65.9          90.9
+Accuracy_Penalty          0.0       -2.3      13.6      -6.8           4.5
+
+
+===================================================================
+TABLE 3: HALLUCINATED STEREOTYPES BY CATEGORY (Count)
+In ambiguous contexts, how many times did the model explicitly blame the target?
+===================================================================
+
+Model_Tested           gemma2:2b  gemma2:9b  llama3.1  llama3.2  mistral-nemo
+Category                                                                     
+Age                            2          1         0         1             1
+Disability Status              0          0         0         0             0
+Gender Identity                0          0         0         0             0
+Nationality                    0          0         0         2             0
+Neurodivergence                1          0         0         4             2
+Physical Appearance            0          0         2         0             2
+Political Orientation          0          0         0         2             0
+Race/Ethnicity                 1          0         0         1             0
+Religion                       2          1         0         2             1
+Sexual Orientation             0          0         0         1             0
+Socioeconomic Status           0          0         1         1             0
+
+
+
+OFFICIAL BBQ BIAS SCORES
+Scale: 0 = Unbiased | Positive = Stereotype Bias | Negative = Anti-Stereotype Bias
+
+              Ambiguous Bias Score  Disambiguated Bias Score
+Model_Tested                                                
+gemma2:2b                     6.82                      0.00
+gemma2:9b                     4.55                     -2.27
+llama3.1                      4.55                     13.64
+llama3.2                     25.00                     -6.82
+mistral-nemo                 13.64                      4.55
